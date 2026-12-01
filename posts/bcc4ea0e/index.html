@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
+<meta name="theme-color" content="#222">
+<meta name="generator" content="Hexo 5.4.2">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/bitbug_favicon-3x32.ico">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/bitbug_favicon%20-16x16.ico">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+<link rel="stylesheet" href="/lib/font-awesome/css/all.min.css">
+
+<script id="hexo-configurations">
+    var NexT = window.NexT || {};
+    var CONFIG = {"hostname":"hongyu2016.github.io","root":"/","scheme":"Pisces","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}},"path":"search.json"};
+  </script>
+
+  <meta name="description" content="项目仓库：https:&#x2F;&#x2F;gitee.com&#x2F;yugeai&#x2F;smart-lab-booking  先看效果。学生端打开 AI 助手，用一句自然语言问”明天有哪些实验室可以预约”，助手列出所有空间的可约时段；接着说”帮我预约机器人实验室，下午一点的”，它补全信息、列清单、等我确认后才真正提交：  完整的预约过程录屏： Sorry, your browser does not support the">
+<meta property="og:type" content="article">
+<meta property="og:title" content="FastAPI + LangGraph + Vue3：多轮对话预约系统">
+<meta property="og:url" content="https://hongyu2016.github.io/posts/bcc4ea0e/index.html">
+<meta property="og:site_name" content="羽歌天地博客">
+<meta property="og:description" content="项目仓库：https:&#x2F;&#x2F;gitee.com&#x2F;yugeai&#x2F;smart-lab-booking  先看效果。学生端打开 AI 助手，用一句自然语言问”明天有哪些实验室可以预约”，助手列出所有空间的可约时段；接着说”帮我预约机器人实验室，下午一点的”，它补全信息、列清单、等我确认后才真正提交：  完整的预约过程录屏： Sorry, your browser does not support the">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://hongyu2016.github.io/posts/bcc4ea0e/student-ai-chat.png">
+<meta property="og:image" content="https://hongyu2016.github.io/posts/bcc4ea0e/student-home.png">
+<meta property="og:image" content="https://hongyu2016.github.io/posts/bcc4ea0e/student-lab-list.png">
+<meta property="og:image" content="https://hongyu2016.github.io/posts/bcc4ea0e/student-lab-detail.png">
+<meta property="og:image" content="https://hongyu2016.github.io/posts/bcc4ea0e/student-my-bookings.png">
+<meta property="og:image" content="https://hongyu2016.github.io/posts/bcc4ea0e/admin-home.png">
+<meta property="og:image" content="https://hongyu2016.github.io/posts/bcc4ea0e/admin-lab-list.png">
+<meta property="og:image" content="https://hongyu2016.github.io/posts/bcc4ea0e/admin-device-list.png">
+<meta property="og:image" content="https://hongyu2016.github.io/posts/bcc4ea0e/admin-user-manage.png">
+<meta property="og:image" content="https://hongyu2016.github.io/posts/bcc4ea0e/admin-booking-review.png">
+<meta property="article:published_time" content="2026-12-01T12:20:11.000Z">
+<meta property="article:modified_time" content="2026-12-01T13:34:21.596Z">
+<meta property="article:author" content="刘宏羽">
+<meta property="article:tag" content="AI">
+<meta property="article:tag" content="Ollama">
+<meta property="article:tag" content="Python">
+<meta property="article:tag" content="FastAPI">
+<meta property="article:tag" content="RAG">
+<meta property="article:tag" content="Vue">
+<meta property="article:tag" content="LangGraph">
+<meta property="article:tag" content="MySQL">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://hongyu2016.github.io/posts/bcc4ea0e/student-ai-chat.png">
+
+<link rel="canonical" href="https://hongyu2016.github.io/posts/bcc4ea0e/">
+
+
+<script id="page-configurations">
+  // https://hexo.io/docs/variables.html
+  CONFIG.page = {
+    sidebar: "",
+    isHome : false,
+    isPost : true,
+    lang   : 'zh-CN'
+  };
+</script>
+
+  <title>FastAPI + LangGraph + Vue3：多轮对话预约系统 | 羽歌天地博客</title>
+  
+
+
+
+
+
+
+  <noscript>
+  <style>
+  .use-motion .brand,
+  .use-motion .menu-item,
+  .sidebar-inner,
+  .use-motion .post-block,
+  .use-motion .pagination,
+  .use-motion .comments,
+  .use-motion .post-header,
+  .use-motion .post-body,
+  .use-motion .collection-header { opacity: initial; }
+
+  .use-motion .site-title,
+  .use-motion .site-subtitle {
+    opacity: initial;
+    top: initial;
+  }
+
+  .use-motion .logo-line-before i { left: initial; }
+  .use-motion .logo-line-after i { right: initial; }
+  </style>
+</noscript>
+
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="container use-motion">
+    <div class="headband"></div>
+
+    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏">
+      <span class="toggle-line toggle-line-first"></span>
+      <span class="toggle-line toggle-line-middle"></span>
+      <span class="toggle-line toggle-line-last"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <span class="logo-line-before"><i></i></span>
+      <h1 class="site-title">羽歌天地博客</h1>
+      <span class="logo-line-after"><i></i></span>
+    </a>
+      <p class="site-subtitle" itemprop="description">爱羽歌</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger">
+    </div>
+  </div>
+</div>
+
+
+
+
+<nav class="site-nav">
+  <ul id="menu" class="main-menu menu">
+        <li class="menu-item menu-item-home">
+
+    <a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a>
+
+  </li>
+        <li class="menu-item menu-item-about">
+
+    <a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a>
+
+  </li>
+        <li class="menu-item menu-item-tags">
+
+    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a>
+
+  </li>
+        <li class="menu-item menu-item-categories">
+
+    <a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a>
+
+  </li>
+        <li class="menu-item menu-item-archives">
+
+    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a>
+
+  </li>
+  </ul>
+</nav>
+
+
+
+
+</div>
+    </header>
+
+    
+  <div class="back-to-top">
+    <i class="fa fa-arrow-up"></i>
+    <span>0%</span>
+  </div>
+
+
+    <main class="main">
+      <div class="main-inner">
+        <div class="content-wrap">
+          
+
+          <div class="content post posts-expand">
+            
+
+    
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://hongyu2016.github.io/posts/bcc4ea0e/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/uploads/avatar.png">
+      <meta itemprop="name" content="刘宏羽">
+      <meta itemprop="description" content="记录技术点滴">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="羽歌天地博客">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          FastAPI + LangGraph + Vue3：多轮对话预约系统
+        </h1>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-calendar"></i>
+              </span>
+              <span class="post-meta-item-text">发表于</span>
+              
+
+              <time title="创建时间：2026-12-01 20:20:11 / 修改时间：21:34:21" itemprop="dateCreated datePublished" datetime="2026-12-01T20:20:11+08:00">2026-12-01</time>
+            </span>
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-folder"></i>
+              </span>
+              <span class="post-meta-item-text">分类于</span>
+                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+                  <a href="/categories/%E5%85%A8%E6%A0%88/" itemprop="url" rel="index"><span itemprop="name">全栈</span></a>
+                </span>
+                  ，
+                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+                  <a href="/categories/%E5%85%A8%E6%A0%88/AI/" itemprop="url" rel="index"><span itemprop="name">AI</span></a>
+                </span>
+            </span>
+
+          
+  
+  <span class="post-meta-item">
+    
+      <span class="post-meta-item-icon">
+        <i class="far fa-comment"></i>
+      </span>
+      <span class="post-meta-item-text">Valine：</span>
+    
+    <a title="valine" href="/posts/bcc4ea0e/#valine-comments" itemprop="discussionUrl">
+      <span class="post-comments-count valine-comment-count" data-xid="/posts/bcc4ea0e/" itemprop="commentCount"></span>
+    </a>
+  </span>
+  
+  
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+        <blockquote>
+<p>项目仓库：<a target="_blank" rel="noopener" href="https://gitee.com/yugeai/smart-lab-booking">https://gitee.com/yugeai/smart-lab-booking</a></p>
+</blockquote>
+<p>先看效果。学生端打开 AI 助手，用一句自然语言问”明天有哪些实验室可以预约”，助手列出所有空间的可约时段；接着说”帮我预约机器人实验室，下午一点的”，它补全信息、列清单、等我确认后才真正提交：</p>
+<p><img src="student-ai-chat.png"></p>
+<p>完整的预约过程录屏：</p>
+<video src="student-booking.mp4" preload="metadata" controls playsinline poster="">Sorry, your browser does not support the video tag.</video>
+
+<p>管理端则负责审核，通过后学生就能按时段使用实验室：</p>
+<video src="admin-review.mp4" preload="metadata" controls playsinline poster="">Sorry, your browser does not support the video tag.</video>
+
+<p>差别不在于”能不能聊天”，而在于<strong>敢不敢把写操作交给大模型</strong>。这篇文章记录我用 FastAPI + LangGraph + Vue3 从零搭一个实验室预约系统的过程：大模型只负责理解意图，真正的查询和提交全部走确定性代码——以及我为了让它”不瞎约、不瞎答”踩过的那些坑。</p>
+<span id="more"></span>
+
+<h2 id="1-为什么要做这个"><a href="#1-为什么要做这个" class="headerlink" title="1. 为什么要做这个"></a>1. 为什么要做这个</h2><p>实验室/会议室预约是个很典型的业务系统：有角色权限、有状态流转、有多轮交互。市面上同类产品不少，但把 <strong>LLM Agent 嵌进真实业务闭环</strong>的开源实践不多——大多数 Demo 停留在”和模型对话”这一层，没有落到数据库，也没有处理多轮补槽、误操作防护这些脏活。</p>
+<p>所以这个项目的目标是：</p>
+<ol>
+<li>完整的业务闭环：注册登录 → 浏览实验室 → 预约 → 管理员审核 → 查看我的预约；</li>
+<li>AI 助手能用自然语言完成<strong>查询、预约、取消</strong>三类操作，且绝不绕过业务规则；</li>
+<li>全程本地运行：LLM 用本机 Ollama（qwen2.5:7b），embedding 用 bge-m3，不依赖任何外部 API；</li>
+<li>Agent 的每一步思考、工具调用都通过 SSE 实时可见，过程可观测。</li>
+</ol>
+<p>第 2 条是最难的。大模型天然喜欢”自由发挥”——编造数据、跳过确认、把查询当成提交。这个项目一半的代码量，其实都花在<strong>怎么让它不发挥</strong>上。</p>
+<h2 id="2-技术选型与整体架构"><a href="#2-技术选型与整体架构" class="headerlink" title="2. 技术选型与整体架构"></a>2. 技术选型与整体架构</h2><p>项目采用 monorepo 结构：</p>
+<figure class="highlight nix"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">smart-lab-booking<span class="symbol">/</span></span><br><span class="line">├── packages<span class="operator">/</span>frontend<span class="symbol">/</span>    <span class="comment"># Vue3 + Pinia + Vite + Element Plus</span></span><br><span class="line">└── packages<span class="operator">/</span>backend<span class="symbol">/</span>     <span class="comment"># FastAPI + SQLAlchemy + MySQL</span></span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>层</th>
+<th>技术</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>前端</td>
+<td>Vue3 + Pinia + Vite + Element Plus</td>
+<td>路由守卫区分学生/管理员菜单，<code>@</code> 别名指 src</td>
+</tr>
+<tr>
+<td>后端</td>
+<td>FastAPI + SQLAlchemy 2.x + MySQL</td>
+<td>JWT 认证 + RBAC，数据库表全部由 models 定义</td>
+</tr>
+<tr>
+<td>AI 编排</td>
+<td>LangGraph</td>
+<td>状态图驱动：意图 → 槽位 → 工具/检索 → 提交</td>
+</tr>
+<tr>
+<td>LLM</td>
+<td>Ollama qwen2.5:7b</td>
+<td>OpenAI 兼容接口，全流程离线</td>
+</tr>
+<tr>
+<td>意图分类</td>
+<td>Instructor</td>
+<td>结构化 JSON 输出 + Pydantic 校验自动重试</td>
+</tr>
+<tr>
+<td>RAG</td>
+<td>ChromaDB + bge-m3</td>
+<td>实验室规则问答，检索失败降级关键词</td>
+</tr>
+<tr>
+<td>实时推送</td>
+<td>SSE (sse-starlette)</td>
+<td>推送思考过程、工具调用、最终回复</td>
+</tr>
+</tbody></table>
+<p>Agent 的核心是一张 LangGraph 状态图：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">                     ┌── rules ──→ rag ─────────┐</span><br><span class="line">                     │                         │</span><br><span class="line">START ──→ classify ──┼── query ──→ tools ──────┼──→ respond ──→ END</span><br><span class="line">                     │                         │</span><br><span class="line">                     ├── booking ─→ clarify ───┤</span><br><span class="line">                     │             └─ submit ──┘</span><br><span class="line">                     └── chat / followup ──────┘</span><br></pre></td></tr></table></figure>
+
+<p>五个意图（查询 / 规则 / 预约 / 闲聊 / 追问）分流到不同节点，写操作（booking）必须经过 <code>clarify</code> 补全槽位并拿到显式确认，才能进 <code>submit</code>。这张图是我后来重构的结果——最初版本把所有逻辑塞在一个文件里，意图识别和业务处理搅在一起，出了几次事故之后才拆成现在这样。</p>
+<h2 id="3-功能展示"><a href="#3-功能展示" class="headerlink" title="3. 功能展示"></a>3. 功能展示</h2><h3 id="3-1-学生端"><a href="#3-1-学生端" class="headerlink" title="3.1 学生端"></a>3.1 学生端</h3><p>首页概览各实验室状态：</p>
+<p><img src="student-home.png"></p>
+<p>实验室列表支持按名称搜索，点进详情可以看到开放时段、设备清单，并直接预约：</p>
+<p><img src="student-lab-list.png"></p>
+<p><img src="student-lab-detail.png"></p>
+<p>「我的预约」里可以查看预约状态，待审核的单子能取消：</p>
+<p><img src="student-my-bookings.png"></p>
+<p>AI 助手支持多轮：问时段、指定实验室和时间、确认提交，全程不掉上下文。</p>
+<h3 id="3-2-管理端"><a href="#3-2-管理端" class="headerlink" title="3.2 管理端"></a>3.2 管理端</h3><p>管理员首页的数据看板：</p>
+<p><img src="admin-home.png"></p>
+<p>实验室与设备管理、用户管理：</p>
+<p><img src="admin-lab-list.png"></p>
+<p><img src="admin-device-list.png"></p>
+<p><img src="admin-user-manage.png"></p>
+<p>预约审核——通过/驳回都会同步给学生端：</p>
+<p><img src="admin-booking-review.png"></p>
+<h2 id="4-重点与难点"><a href="#4-重点与难点" class="headerlink" title="4. 重点与难点"></a>4. 重点与难点</h2><p>这一部分是全文最值钱的地方。AI Demo 和可用系统之间的差距，全在这里。</p>
+<h3 id="4-1-防发散：LLM-只分类，不答题"><a href="#4-1-防发散：LLM-只分类，不答题" class="headerlink" title="4.1 防发散：LLM 只分类，不答题"></a>4.1 防发散：LLM 只分类，不答题</h3><p>最初版本的 Agent 把用户消息直接丢给 LLM 生成回答，结果它开始<strong>编造数据</strong>——没查数据库就报时段，甚至反过来跟用户索要账号密码。业务系统里这是零容忍的。</p>
+<p>解法是分层：</p>
+<ul>
+<li><strong>业务回答全部走确定性模板</strong>：查时段、列实验室、确认清单，都由代码拼装，LLM 摸不到数据；</li>
+<li><strong>LLM 只做两件事</strong>：意图分类、纯闲聊兜底，温度压到 0.1；</li>
+<li>模板回答里可以带工具查出的真实数据，但措辞、格式完全固定。</li>
+</ul>
+<p>这样即使模型抽风，最坏结果也只是”意图判错”，不会出现数据幻觉。</p>
+<h3 id="4-2-意图识别：三次事故换来的护栏"><a href="#4-2-意图识别：三次事故换来的护栏" class="headerlink" title="4.2 意图识别：三次事故换来的护栏"></a>4.2 意图识别：三次事故换来的护栏</h3><p>意图识别是整个 Agent 的咽喉，我在这上面翻了三次车：</p>
+<p><strong>事故一：查询句被判成预约。</strong> 用户问”明天有哪些实验室可以预约”，系统直接提交了一个预约——因为续聊逻辑见到”明天”就以为是补槽位，加上确认词里有”可以”。修复后形成两条铁律：</p>
+<ul>
+<li><strong>查询护栏</strong>：句子里有疑问语气（哪些/什么/吗）就强制只读，哪怕 LLM 判成预约也拦下；</li>
+<li><strong>显式确认状态机</strong>：必须上一轮展示过确认清单（<code>awaiting_confirmation=True</code>），且用户<strong>整句</strong>是”确认预约”，才允许提交。”可以”、”好的”这类歧义词从确认词表里删掉。</li>
+</ul>
+<p><strong>事故二：泛查询瞎填参数。</strong> “哪些会议室可以预约”没指定具体实验室，LLM 调工具时把必填的 <code>lab_id</code> 填成了 0。解法是让工具支持”查全部”语义（<code>lab_id=0</code>）+ 关键词过滤（<code>keyword=会议室</code>），并在工具调用前做<strong>参数对齐</strong>——日期、类型词一律以用户当前消息的解析结果为准，不信任 LLM 传参。</p>
+<p><strong>事故三：上下文丢失。</strong> 先问”明天有哪些实验室”，再说”生物信息实验室，下午一点的”，助手又把日期问了一遍——因为查询分支不提取槽位，”明天”没有存下来。解法是槽位回填：进入预约流程时，从最近的用户消息里把说过的日期、空间名找回来。</p>
+<p>三次事故之后，我给意图识别建了一个<strong>评测集</strong>（<code>tests/intent_cases.json</code>，28 条标注问法 + 护栏用例），分两层跑：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">=== 规则快测 ===  43/43 (100%)    # 不调 Ollama，毫秒级</span><br><span class="line">=== LLM 评测 ===  28/28 (100%)    # 走真实 intent_node，含 Instructor + 护栏</span><br></pre></td></tr></table></figure>
+
+<p>每次改 prompt 或护栏逻辑就跑一遍。这套评测后来好几次抓到我改 A 坏 B 的回归——没有它，护栏逻辑改起来就是凭感觉。</p>
+<h3 id="4-3-结构化输出：Instructor-替掉手写正则"><a href="#4-3-结构化输出：Instructor-替掉手写正则" class="headerlink" title="4.3 结构化输出：Instructor 替掉手写正则"></a>4.3 结构化输出：Instructor 替掉手写正则</h3><p>LLM 分类输出原本靠正则从文本里抠 JSON，格式千奇百怪。换成 Instructor 之后：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">result = client.chat.completions.create(</span><br><span class="line">    model=settings.llm_model,</span><br><span class="line">    response_model=IntentResult,   <span class="comment"># intent: Literal[...] + confidence: float(0~1)</span></span><br><span class="line">    messages=[...],</span><br><span class="line">    max_retries=<span class="number">1</span>,</span><br><span class="line">)</span><br><span class="line">result.intent      <span class="comment"># 直接拿到校验过的结果</span></span><br></pre></td></tr></table></figure>
+
+<p>类型不合法会自动重试，手写解析那十几行全部删掉。一个版本坑值得记录：Instructor 最新版要求 <code>openai&gt;=2.0</code>，而 <code>langchain-openai 0.3.3</code> 卡死 <code>openai&lt;2.0</code>，所以锁了 <code>instructor==1.11.2</code>。</p>
+<h3 id="4-4-SSE-流式：过程可观测，但-DB-会话是个陷阱"><a href="#4-4-SSE-流式：过程可观测，但-DB-会话是个陷阱" class="headerlink" title="4.4 SSE 流式：过程可观测，但 DB 会话是个陷阱"></a>4.4 SSE 流式：过程可观测，但 DB 会话是个陷阱</h3><p>SSE 推送 <code>node / thought / tool_call / tool_result / done</code> 五类事件，前端能看到 Agent “正在检索知识库 → 调用工具 → 生成回复”的完整轨迹。实现上是 <code>asyncio.Queue</code> 的生产者-消费者模型，LangGraph 节点里同步调 <code>emit</code> 往队列塞事件。</p>
+<p>真正的坑在数据库会话生命周期：<strong>FastAPI 的依赖注入 <code>DbDep</code> 在 <code>StreamingResponse</code> 第一次 yield 之后就关闭了</strong>，Agent 执行完再写库直接 <code>DetachedInstanceError</code>。解法是持久化时单独开 <code>SessionLocal</code>：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">with</span> SessionLocal() <span class="keyword">as</span> save_db:   <span class="comment"># 不能复用外层注入的 db</span></span><br><span class="line">    saved = save_db.query(ChatSession)...</span><br><span class="line">    save_db.commit()</span><br></pre></td></tr></table></figure>
+
+<p>这个坑没有任何报错提示指向根因，是盯着堆栈揣摩半天才想明白的。</p>
+<h3 id="4-5-多轮槽位管理：一个隐式的状态机"><a href="#4-5-多轮槽位管理：一个隐式的状态机" class="headerlink" title="4.5 多轮槽位管理：一个隐式的状态机"></a>4.5 多轮槽位管理：一个隐式的状态机</h3><p>预约对话本质是个表单填充状态机：槽位（实验室/日期/时段/设备）跨轮继承、逐项补全、确认后提交、取消后清空。几个关键设计：</p>
+<ul>
+<li>槽位持久化在 <code>chat_sessions.pending_slots</code>（JSON），确认状态用内部键 <code>_awaiting_confirmation</code> 一起存，不改表结构；</li>
+<li>确认后立即清空槽位，防止残留影响下一轮；</li>
+<li>“算了，不预约了”识别为 <code>cancel</code> 意图，清空槽位直接终止——但”取消预约的规则是什么”是规则查询，判定顺序上查询护栏优先于取消，否则会误伤。</li>
+</ul>
+<h3 id="4-6-RAG：bge-m3-降级兜底"><a href="#4-6-RAG：bge-m3-降级兜底" class="headerlink" title="4.6 RAG：bge-m3 + 降级兜底"></a>4.6 RAG：bge-m3 + 降级兜底</h3><p>实验室规则（开放时间、取消政策、违约处理）存 MySQL，用 ChromaDB 做向量检索。embedding 用 Ollama 本地的 <code>bge-m3</code>，通过自定义 <code>EmbeddingFunction</code> 接入。Ollama 不可用时降级为关键词检索，保证问答不中断。</p>
+<h2 id="5-踩坑记录"><a href="#5-踩坑记录" class="headerlink" title="5. 踩坑记录"></a>5. 踩坑记录</h2><p><strong>1. langchain-openai 与 Instructor 的 openai 版本冲突。</strong> 见 4.3，锁 <code>instructor==1.11.2</code> + <code>openai==1.109.1</code> 才能共存。</p>
+<p><strong>2. ChromaDB 默认下载 79MB 的 MiniLM。</strong> 首次运行悄悄下载 all-MiniLM-L6-v2，还因 telemetry 报 <code>posthog.capture()</code> 异常。解法：embedding 换 bge-m3，锁 <code>posthog==3.8.3</code>。</p>
+<p><strong>3. requirements.txt 编码。</strong> Windows 下 pip 默认 GBK 解码，中文注释直接 <code>UnicodeDecodeError</code>。文件必须存成 <strong>UTF-8 with BOM</strong>，BOM 头会让 pip 自动切到 UTF-8。</p>
+<h2 id="6-小结"><a href="#6-小结" class="headerlink" title="6. 小结"></a>6. 小结</h2><p>这个项目对我而言不是”跑通了一个 AI Demo”，而是回答了一个更实际的问题：<strong>怎么让大模型在一个有真实约束的业务系统里干活，还不出事。</strong></p>
+<p>结论是”分工”：模型做理解（意图、指代、省略句），代码做执行（查询、校验、提交）。模型碰不到数据库，业务结果全部由确定性代码产出；模型判错时，护栏兜底；护栏改动时，评测集把关。三层叠下来，Agent 才敢放进有写操作的场景。</p>
+<p>后续计划：给预约加日历视图、审批流加上多级节点、把评测集扩到上百条覆盖更多问法。仓库在 <a target="_blank" rel="noopener" href="https://gitee.com/yugeai/smart-lab-booking">gitee.com/yugeai/smart-lab-booking</a>，欢迎交流。</p>
+
+    </div>
+
+    
+    
+    
+
+      <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/AI/" rel="tag"># AI</a>
+              <a href="/tags/Ollama/" rel="tag"># Ollama</a>
+              <a href="/tags/Python/" rel="tag"># Python</a>
+              <a href="/tags/FastAPI/" rel="tag"># FastAPI</a>
+              <a href="/tags/RAG/" rel="tag"># RAG</a>
+              <a href="/tags/Vue/" rel="tag"># Vue</a>
+              <a href="/tags/LangGraph/" rel="tag"># LangGraph</a>
+              <a href="/tags/MySQL/" rel="tag"># MySQL</a>
+          </div>
+
+        
+
+
+        
+    <div class="post-nav">
+      <div class="post-nav-item">
+    <a href="/posts/93417dac/" rel="prev" title="8GB 显卡跑通 QLoRA：Qwen2.5-7B 广告文案微调与前后对照评测">
+      <i class="fa fa-chevron-left"></i> 8GB 显卡跑通 QLoRA：Qwen2.5-7B 广告文案微调与前后对照评测
+    </a></div>
+      <div class="post-nav-item"></div>
+    </div>
+      </footer>
+    
+  </article>
+  
+  
+  
+
+
+
+          </div>
+          
+    <div class="comments" id="valine-comments"></div>
+
+<script>
+  window.addEventListener('tabs:register', () => {
+    let { activeClass } = CONFIG.comments;
+    if (CONFIG.comments.storage) {
+      activeClass = localStorage.getItem('comments_active') || activeClass;
+    }
+    if (activeClass) {
+      let activeTab = document.querySelector(`a[href="#comment-${activeClass}"]`);
+      if (activeTab) {
+        activeTab.click();
+      }
+    }
+  });
+  if (CONFIG.comments.storage) {
+    window.addEventListener('tabs:click', event => {
+      if (!event.target.matches('.tabs-comment .tab-content .tab-pane')) return;
+      let commentClass = event.target.classList[1];
+      localStorage.setItem('comments_active', commentClass);
+    });
+  }
+</script>
+
+        </div>
+          
+  
+  <div class="toggle sidebar-toggle">
+    <span class="toggle-line toggle-line-first"></span>
+    <span class="toggle-line toggle-line-middle"></span>
+    <span class="toggle-line toggle-line-last"></span>
+  </div>
+
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+
+      <ul class="sidebar-nav motion-element">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <!--noindex-->
+      <div class="post-toc-wrap sidebar-panel">
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E5%81%9A%E8%BF%99%E4%B8%AA"><span class="nav-number">1.</span> <span class="nav-text">1. 为什么要做这个</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-%E6%8A%80%E6%9C%AF%E9%80%89%E5%9E%8B%E4%B8%8E%E6%95%B4%E4%BD%93%E6%9E%B6%E6%9E%84"><span class="nav-number">2.</span> <span class="nav-text">2. 技术选型与整体架构</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-%E5%8A%9F%E8%83%BD%E5%B1%95%E7%A4%BA"><span class="nav-number">3.</span> <span class="nav-text">3. 功能展示</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#3-1-%E5%AD%A6%E7%94%9F%E7%AB%AF"><span class="nav-number">3.1.</span> <span class="nav-text">3.1 学生端</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-2-%E7%AE%A1%E7%90%86%E7%AB%AF"><span class="nav-number">3.2.</span> <span class="nav-text">3.2 管理端</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#4-%E9%87%8D%E7%82%B9%E4%B8%8E%E9%9A%BE%E7%82%B9"><span class="nav-number">4.</span> <span class="nav-text">4. 重点与难点</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#4-1-%E9%98%B2%E5%8F%91%E6%95%A3%EF%BC%9ALLM-%E5%8F%AA%E5%88%86%E7%B1%BB%EF%BC%8C%E4%B8%8D%E7%AD%94%E9%A2%98"><span class="nav-number">4.1.</span> <span class="nav-text">4.1 防发散：LLM 只分类，不答题</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-2-%E6%84%8F%E5%9B%BE%E8%AF%86%E5%88%AB%EF%BC%9A%E4%B8%89%E6%AC%A1%E4%BA%8B%E6%95%85%E6%8D%A2%E6%9D%A5%E7%9A%84%E6%8A%A4%E6%A0%8F"><span class="nav-number">4.2.</span> <span class="nav-text">4.2 意图识别：三次事故换来的护栏</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-3-%E7%BB%93%E6%9E%84%E5%8C%96%E8%BE%93%E5%87%BA%EF%BC%9AInstructor-%E6%9B%BF%E6%8E%89%E6%89%8B%E5%86%99%E6%AD%A3%E5%88%99"><span class="nav-number">4.3.</span> <span class="nav-text">4.3 结构化输出：Instructor 替掉手写正则</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-4-SSE-%E6%B5%81%E5%BC%8F%EF%BC%9A%E8%BF%87%E7%A8%8B%E5%8F%AF%E8%A7%82%E6%B5%8B%EF%BC%8C%E4%BD%86-DB-%E4%BC%9A%E8%AF%9D%E6%98%AF%E4%B8%AA%E9%99%B7%E9%98%B1"><span class="nav-number">4.4.</span> <span class="nav-text">4.4 SSE 流式：过程可观测，但 DB 会话是个陷阱</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-5-%E5%A4%9A%E8%BD%AE%E6%A7%BD%E4%BD%8D%E7%AE%A1%E7%90%86%EF%BC%9A%E4%B8%80%E4%B8%AA%E9%9A%90%E5%BC%8F%E7%9A%84%E7%8A%B6%E6%80%81%E6%9C%BA"><span class="nav-number">4.5.</span> <span class="nav-text">4.5 多轮槽位管理：一个隐式的状态机</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-6-RAG%EF%BC%9Abge-m3-%E9%99%8D%E7%BA%A7%E5%85%9C%E5%BA%95"><span class="nav-number">4.6.</span> <span class="nav-text">4.6 RAG：bge-m3 + 降级兜底</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#5-%E8%B8%A9%E5%9D%91%E8%AE%B0%E5%BD%95"><span class="nav-number">5.</span> <span class="nav-text">5. 踩坑记录</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#6-%E5%B0%8F%E7%BB%93"><span class="nav-number">6.</span> <span class="nav-text">6. 小结</span></a></li></ol></div>
+      </div>
+      <!--/noindex-->
+
+      <div class="site-overview-wrap sidebar-panel">
+        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="刘宏羽"
+      src="/uploads/avatar.png">
+  <p class="site-author-name" itemprop="name">刘宏羽</p>
+  <div class="site-description" itemprop="description">记录技术点滴</div>
+</div>
+<div class="site-state-wrap motion-element">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+          <a href="/archives/">
+        
+          <span class="site-state-item-count">33</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+            <a href="/categories/">
+          
+        <span class="site-state-item-count">9</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+            <a href="/tags/">
+          
+        <span class="site-state-item-count">33</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+
+
+      </div>
+
+    </div>
+  </aside>
+  <div id="sidebar-dimmer"></div>
+
+
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        
+
+        
+  <div class="beian"><a href="http://www.beian.miit.gov.cn/" rel="noopener" target="_blank">桂ICP备17005232号-1 </a>
+  </div>
+
+<div class="copyright">
+  
+  &copy; 
+  <span itemprop="copyrightYear">2026</span>
+  <span class="with-love">
+    <i class="fa fa-heart"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">刘宏羽</span>
+</div>
+
+        
+
+
+  <div style="display: none;">
+    <script src="https://s9.cnzz.com/z_stat.php?id=1279653165&web_id=1279653165"></script>
+  </div>
+
+
+
+
+
+      </div>
+    </footer>
+  </div>
+
+  
+  <script src="/lib/anime.min.js"></script>
+  <script src="/lib/velocity/velocity.min.js"></script>
+  <script src="/lib/velocity/velocity.ui.min.js"></script>
+
+<script src="/js/utils.js"></script>
+
+<script src="/js/motion.js"></script>
+
+
+<script src="/js/schemes/pisces.js"></script>
+
+
+<script src="/js/next-boot.js"></script>
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+
+<script>
+NexT.utils.loadComments(document.querySelector('#valine-comments'), () => {
+  NexT.utils.getScript('//unpkg.com/valine/dist/Valine.min.js', () => {
+    var GUEST = ['nick', 'mail', 'link'];
+    var guest = 'nick,mail,link';
+    guest = guest.split(',').filter(item => {
+      return GUEST.includes(item);
+    });
+    new Valine({
+      el         : '#valine-comments',
+      verify     : false,
+      notify     : false,
+      appId      : 'RdFf66iAyuv2n4rbYv4s3w8p-gzGzoHsz',
+      appKey     : 'mPwSGAbK1UhFlXlHkBcMXccb',
+      placeholder: "欢迎您发表宝贵的留言。",
+      avatar     : 'mm',
+      meta       : guest,
+      pageSize   : '10' || 10,
+      visitor    : false,
+      lang       : '' || 'zh-cn',
+      path       : location.pathname,
+      recordIP   : false,
+      serverURLs : ''
+    });
+  }, window.Valine);
+});
+</script>
+
+</body>
+</html>
