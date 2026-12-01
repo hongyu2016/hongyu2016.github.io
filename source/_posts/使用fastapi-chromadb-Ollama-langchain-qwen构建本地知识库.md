@@ -6,7 +6,10 @@ tags:
   - LangChain
   - Ollama
   - Python
-categories: 后端
+  - AI
+categories: 
+  - 全栈
+  - AI
 abbrlink: b657b88f
 date: 2026-11-14 17:35:26
 ---
