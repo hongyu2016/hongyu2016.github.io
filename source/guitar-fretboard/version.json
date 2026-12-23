@@ -1,11 +1,8 @@
 {
   "version": "1.0.0",
-  "buildNumber": 1,
-  "buildTime": "2026-12-23 13:22:56",
-  "apkUrl": "https://hongyu2016.github.io/guitar-fretboard/apk/guitarFretboard-1.0.0-b1.apk",
+  "buildNumber": 3,
+  "buildTime": "2026-12-23 20:55:56",
+  "apkUrl": "https://hongyu2016.github.io/guitar-fretboard/apk/guitarFretboard-1.0.0-b3.apk",
   "apkSize": "68.7 MB",
-  "releaseNotes": [
-    "图片谱支持多图合成一首、长按拖动排序、独立浏览页与横竖屏切换",
-    "统一二级页面页头与按钮样式"
-  ]
+  "releaseNotes": ["增加激励视频解锁功能", "样式优化", "增加邮箱反馈入口"]
 }
