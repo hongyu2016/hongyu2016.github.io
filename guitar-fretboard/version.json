@@ -1,8 +1,11 @@
 {
   "version": "1.0.0",
-  "buildNumber": 3,
-  "buildTime": "2026-12-23 20:55:56",
-  "apkUrl": "https://hongyu2016.github.io/guitar-fretboard/apk/guitarFretboard-1.0.0-b3.apk",
-  "apkSize": "68.7 MB",
-  "releaseNotes": ["增加激励视频解锁功能", "样式优化", "增加邮箱反馈入口"]
+  "buildNumber": 4,
+  "buildTime": "2026-12-23 22:00:56",
+  "apkUrl": "https://hongyu2016.github.io/guitar-fretboard/apk/guitarFretboard-1.0.0-b4.apk",
+  "apkSize": "70.5 MB",
+  "forceUpdate": true,
+  "releaseNotes": [
+    "隐私文案修改"
+  ]
 }

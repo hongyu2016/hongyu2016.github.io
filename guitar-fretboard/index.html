@@ -14,8 +14,16 @@
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="apple-touch-icon" href="assets/icon.png">
   <link rel="stylesheet" href="assets/site.css">
+  <!-- 页面级最小重置：仅作用于本独立页面；site.css 的所有规则都限定在 .guitar-fretboard 容器内 -->
+  <style>
+    html, body { margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body { background: #f7f8fc; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
 </head>
 <body>
+  <div class="guitar-fretboard">
   <header class="site-header" id="top">
     <div class="container header__inner">
       <a class="brand" href="#top" aria-label="吉他指板 首页">
@@ -323,6 +331,20 @@
       </div>
     </div>
   </footer>
+
+  <!-- 微信内置浏览器下载提示（仅在微信中点击下载时弹出） -->
+  <div class="gf-tip" id="wechat-tip" role="dialog" aria-modal="true" aria-labelledby="wechat-tip-title" hidden>
+    <div class="gf-tip__mask" data-tip-close></div>
+    <div class="gf-tip__card" role="document">
+      <span class="gf-tip__badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <h3 class="gf-tip__title" id="wechat-tip-title">请在系统浏览器中打开</h3>
+      <p class="gf-tip__text">微信内无法直接下载安装包。请点击右上角 <strong>「···」</strong>，选择 <strong>「在浏览器中打开」</strong>，然后再点击下载。</p>
+      <button class="gf-tip__btn" type="button" data-tip-close>我知道了</button>
+    </div>
+  </div>
+  </div>
 
   <script src="assets/site.js" defer></script>
 </body>

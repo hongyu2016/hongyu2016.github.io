@@ -2,6 +2,9 @@
 (function () {
   'use strict';
 
+  var root = document.querySelector('.guitar-fretboard');
+  if (!root) return;
+
   var FALLBACK = {
     version: '1.0.0',
     buildNumber: 3,
@@ -19,22 +22,22 @@
     var date = String(data.buildTime || FALLBACK.buildTime).split(' ')[0];
     var apkUrl = String(data.apkUrl || FALLBACK.apkUrl);
 
-    document.querySelectorAll('[data-version]').forEach(function (el) {
+    root.querySelectorAll('[data-version]').forEach(function (el) {
       el.textContent = version;
     });
-    document.querySelectorAll('[data-build]').forEach(function (el) {
+    root.querySelectorAll('[data-build]').forEach(function (el) {
       el.textContent = String(build);
     });
-    document.querySelectorAll('[data-size]').forEach(function (el) {
+    root.querySelectorAll('[data-size]').forEach(function (el) {
       el.textContent = size;
     });
-    document.querySelectorAll('[data-version-label]').forEach(function (el) {
+    root.querySelectorAll('[data-version-label]').forEach(function (el) {
       el.textContent = 'v' + version + '（' + build + '）';
     });
-    document.querySelectorAll('[data-date]').forEach(function (el) {
+    root.querySelectorAll('[data-date]').forEach(function (el) {
       el.textContent = date;
     });
-    document.querySelectorAll('[data-apk-link]').forEach(function (el) {
+    root.querySelectorAll('[data-apk-link]').forEach(function (el) {
       el.setAttribute('href', apkUrl);
       el.setAttribute('download', '');
     });
@@ -90,13 +93,13 @@
     },
   ];
 
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.showcase__tab'));
-  var imgEl = document.getElementById('showcase-img');
-  var titleEl = document.getElementById('showcase-title');
-  var descEl = document.getElementById('showcase-desc');
-  var listEl = document.getElementById('showcase-list');
-  var stepEl = document.getElementById('showcase-step');
-  var copyEl = document.querySelector('.showcase__copy');
+  var tabs = Array.prototype.slice.call(root.querySelectorAll('.showcase__tab'));
+  var imgEl = root.querySelector('#showcase-img');
+  var titleEl = root.querySelector('#showcase-title');
+  var descEl = root.querySelector('#showcase-desc');
+  var listEl = root.querySelector('#showcase-list');
+  var stepEl = root.querySelector('#showcase-step');
+  var copyEl = root.querySelector('.showcase__copy');
   var current = 0;
   var preload = [];
 
@@ -153,7 +156,7 @@
   });
 
   /* ---------- 复制邮箱 ---------- */
-  var copyBtn = document.getElementById('copy-email');
+  var copyBtn = root.querySelector('#copy-email');
   if (copyBtn) {
     var copyTimer = null;
     copyBtn.addEventListener('click', function () {
@@ -190,14 +193,42 @@
     });
   }
 
+  /* ---------- 微信内置浏览器：下载前提示到系统浏览器打开 ---------- */
+  var tip = root.querySelector('#wechat-tip');
+  var isWeChat = /MicroMessenger/i.test(navigator.userAgent || '');
+  if (tip && isWeChat) {
+    var openTip = function () {
+      tip.hidden = false;
+      var btn = tip.querySelector('.gf-tip__btn');
+      if (btn) btn.focus();
+    };
+    var closeTip = function () {
+      tip.hidden = true;
+    };
+    root.querySelectorAll('[data-apk-link]').forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        openTip();
+      });
+    });
+    tip.addEventListener('click', function (e) {
+      if (e.target && e.target.closest && e.target.closest('[data-tip-close]')) {
+        closeTip();
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !tip.hidden) closeTip();
+    });
+  }
+
   /* ---------- 进场动效 ---------- */
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduceMotion && 'IntersectionObserver' in window) {
-    var targets = document.querySelectorAll(
+    var targets = root.querySelectorAll(
       '.section__head, .stat, .feature-card, .showcase, .download-card, .footer__brand'
     );
     if (targets.length) {
-      document.documentElement.classList.add('js-reveal');
+      root.classList.add('js-reveal');
       var io = new IntersectionObserver(
         function (entries) {
           entries.forEach(function (entry) {
