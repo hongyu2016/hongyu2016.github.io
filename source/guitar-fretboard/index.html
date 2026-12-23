@@ -1,16 +1,329 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>吉他指板 · Guitar Fretboard — 从零开始，弹响第一首歌</title>
+  <meta name="description" content="吉他指板（Guitar Fretboard）是一款 Android 吉他学习与练习 App：S0–S8 系统课程、交互式指板（音阶 / CAGED / 和弦 / 五度圈）、曲谱导入与 AI 识谱、听音练耳、每日 Riff、调音器与节拍器。免费下载。">
+  <meta name="keywords" content="吉他指板,吉他学习,吉他课程,和弦,音阶,CAGED,五度圈,调音器,节拍器,吉他谱,Android">
+  <meta name="theme-color" content="#5b5cf0">
+  <meta property="og:title" content="吉他指板 · Guitar Fretboard">
+  <meta property="og:description" content="从零开始，弹响第一首歌：系统课程 + 交互式指板 + 曲谱与专项训练，装在口袋里的吉他练习工具。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/screens/practice.png">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-  <div>
-    吉他指板官网
-    <p>
-      功能介绍、视频演示、下载链接
-    </p>
-  </div>
+  <header class="site-header" id="top">
+    <div class="container header__inner">
+      <a class="brand" href="#top" aria-label="吉他指板 首页">
+        <img class="brand__icon" src="assets/icon.png" alt="" width="38" height="38">
+        <span class="brand__text">
+          <strong>吉他指板</strong>
+          <small>Guitar Fretboard</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="页面导航">
+        <a href="#features">功能亮点</a>
+        <a href="#screens">应用界面</a>
+        <a href="#download">下载安装</a>
+        <a href="#contact">联系我们</a>
+      </nav>
+
+      <a class="btn btn--primary btn--sm header__cta" data-apk-link href="apk/guitarFretboard-1.0.0-b3.apk">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        下载 Android 版
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero__glow hero__glow--a" aria-hidden="true"></div>
+      <div class="hero__glow hero__glow--b" aria-hidden="true"></div>
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow">
+            <span class="eyebrow__dot" aria-hidden="true"></span>
+            Android 吉他学习与练习工具
+          </p>
+          <h1>从零开始，<br><span class="grad">弹响第一首歌</span></h1>
+          <p class="hero__lead">
+            吉他指板把<strong>系统课程</strong>、<strong>交互式指板</strong>、<strong>曲谱</strong>和<strong>专项训练</strong>放进一个 App：
+            跟着路线一步步学，点着琴弦听懂每个音，把喜欢的谱子收进来慢慢练。
+          </p>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary btn--lg" data-apk-link href="apk/guitarFretboard-1.0.0-b3.apk">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              立即下载 Android 版
+            </a>
+            <a class="btn btn--ghost btn--lg" href="#features">看看有哪些功能</a>
+          </div>
+
+          <p class="hero__meta">
+            <span>v<span data-version>1.0.0</span>（build <span data-build>3</span>）</span>
+            <span data-size>68.7 MB</span>
+            <span>Android 7.0+</span>
+          </p>
+
+          <ul class="hero__points">
+            <li>免费使用</li>
+            <li>无需注册</li>
+            <li>练习记录保存在本机</li>
+          </ul>
+        </div>
+
+        <div class="hero__visual" aria-label="App 界面预览">
+          <div class="phone phone--hero">
+            <div class="phone__screen">
+              <img src="assets/screens/practice.png" alt="吉他指板 App 系统课程界面" width="780" height="1688" fetchpriority="high">
+            </div>
+          </div>
+
+          <div class="float-card float-card--tl" aria-hidden="true">
+            <span class="float-card__icon float-card__icon--violet">
+              <svg viewBox="0 0 24 24"><path d="M4 20V4m0 4h16M4 12h16M4 20h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <div>
+              <strong>4 种指板视图</strong>
+              <small>音阶 · CAGED · 和弦 · 五度圈</small>
+            </div>
+          </div>
+
+          <div class="float-card float-card--br" aria-hidden="true">
+            <span class="float-card__icon float-card__icon--amber">
+              <svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12M9 10l10-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16.5" cy="16" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+            </span>
+            <div>
+              <strong>今日 Riff · 15 秒盲盒</strong>
+              <small>试听 · 循环 · 打谱台</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 数据亮点 -->
+    <section class="stats" aria-label="产品亮点">
+      <div class="container">
+        <div class="stats__grid">
+          <div class="stat">
+            <strong>S0–S8</strong>
+            <span>系统课程路线，从持琴到弹唱指弹</span>
+          </div>
+          <div class="stat">
+            <strong>4 种</strong>
+            <span>指板视图，选调即看、点弦发声</span>
+          </div>
+          <div class="stat">
+            <strong>57 条</strong>
+            <span>常见和弦走向，换调即换和弦</span>
+          </div>
+          <div class="stat">
+            <strong>AI 识谱</strong>
+            <span>粘贴文本或导入图片，整理成可播放曲谱</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 功能亮点 -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">FEATURES</p>
+          <h2>不只是指板，是一套完整的练琴系统</h2>
+          <p class="section__lead">从认识六根弦到独立弹奏，把「学、练、查、记」放进同一个 App。</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="feature-card__icon feature-card__icon--violet">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 21H20M8.5 8h7M8.5 11.5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <h3>系统课程路线</h3>
+            <p>S0–S8 分阶段循序渐进：认识吉他与六根弦、调音实战、左右手姿势、和弦与弹唱、指弹入门……每一课都配实操与曲谱练习，学完就能上手。</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-card__icon feature-card__icon--blue">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 7h10M7 10.5h10M7 14h10M7 17.5h10M10 4.5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </span>
+            <h3>交互式指板</h3>
+            <p>音阶、CAGED、和弦、五度圈四种视图。选定调式后在指板上查看全部音位，切换固定调、首调、级数显示，点按琴弦即可听到对应音高。</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-card__icon feature-card__icon--green">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v15H5V3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 9h8M8 12.5h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <h3>曲谱与 AI 识谱</h3>
+            <p>新建空白曲谱，或把 AI 识谱结果粘贴导入；也支持图片谱导入。指弹谱、弹唱谱、图片谱分类管理，收藏、重命名、搜索都很方便。</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-card__icon feature-card__icon--amber">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 5 13.5h5.5L10 22l8-11.5h-5.5L13 2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>每日专项训练</h3>
+            <p>今日演奏技巧、15 秒 Riff 盲盒、和弦速换、听音练耳、指板实战与音阶闯关。碎片时间也能练一点，把手指和耳朵一起带上路。</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-card__icon feature-card__icon--rose">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9m0 0a3 3 0 1 0 3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+            </span>
+            <h3>调音器与节拍器</h3>
+            <p>内置调音器，灵敏度可调，轻松把六根弦调到标准音；节拍器稳拍跟练，从 60 BPM 起步，帮你建立稳定的内在节奏。</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-card__icon feature-card__icon--cyan">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <h3>练习记录与学习诊断</h3>
+            <p>记录近半年练习情况、当前连续练习天数与错题明细，一键复习薄弱题；还有学习诊断，帮你看到自己的进步和短板。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 应用界面 -->
+    <section class="section section--tint" id="screens">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">SCREENS</p>
+          <h2>打开就能练的界面</h2>
+          <p class="section__lead">干净、直接，把高频功能放在手边。</p>
+        </div>
+
+        <div class="showcase">
+          <div class="showcase__tabs" role="tablist" aria-label="应用界面切换">
+            <button class="showcase__tab is-active" type="button" role="tab" aria-selected="true" data-screen="0">系统课程</button>
+            <button class="showcase__tab" type="button" role="tab" aria-selected="false" data-screen="1">专项训练</button>
+            <button class="showcase__tab" type="button" role="tab" aria-selected="false" data-screen="2">指板视图</button>
+            <button class="showcase__tab" type="button" role="tab" aria-selected="false" data-screen="3">和弦工具</button>
+            <button class="showcase__tab" type="button" role="tab" aria-selected="false" data-screen="4">练习记录</button>
+          </div>
+
+          <div class="showcase__stage">
+            <div class="showcase__phone-wrap">
+              <div class="phone phone--showcase">
+                <div class="phone__screen">
+                  <img id="showcase-img" src="assets/screens/practice.png" alt="系统课程界面" width="780" height="1688" loading="lazy">
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase__copy" aria-live="polite">
+              <span class="showcase__step" id="showcase-step">01 / 05</span>
+              <h3 id="showcase-title">系统课程：从零开始，一步步来</h3>
+              <p id="showcase-desc">S0–S8 系统路线覆盖持琴、调音、按弦、扫弦到弹唱与指弹。每节课都有清晰目标和实操内容，进度自动记录，随时知道下一步学什么。</p>
+              <ul class="check-list" id="showcase-list">
+                <li>阶段化课程总览，进度一目了然</li>
+                <li>课程可搜索，想学什么直接找</li>
+                <li>每课配套实操与曲谱练习</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 下载 -->
+    <section class="section" id="download">
+      <div class="container">
+        <div class="download-card">
+          <div class="download-card__glow" aria-hidden="true"></div>
+          <div class="download-card__main">
+            <div class="download-card__head">
+              <img class="download-card__icon" src="assets/icon.png" alt="吉他指板 App 图标" width="72" height="72">
+              <div>
+                <h2>把吉他指板装进口袋</h2>
+                <p>免费下载 Android 版，安装后即可开始第一课。</p>
+              </div>
+            </div>
+
+            <div class="download-card__actions">
+              <a class="btn btn--light btn--lg" data-apk-link href="apk/guitarFretboard-1.0.0-b3.apk">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                下载 APK 安装包
+              </a>
+              <span class="download-card__size">v<span data-version>1.0.0</span> · <span data-size>68.7 MB</span> · Android 7.0+</span>
+            </div>
+
+            <p class="download-card__note">如果手机提示「未知来源应用」，请在系统设置中允许浏览器或文件管理器安装应用后再试。</p>
+          </div>
+
+          <div class="download-card__info">
+            <div class="version-box">
+              <div>
+                <span>当前版本</span>
+                <strong data-version-label>v1.0.0（3）</strong>
+              </div>
+              <div>
+                <span>安装包大小</span>
+                <strong data-size>68.7 MB</strong>
+              </div>
+              <div>
+                <span>更新日期</span>
+                <strong data-date>2026-12-23</strong>
+              </div>
+            </div>
+
+            <ol class="install-steps">
+              <li><span>1</span><p>点击上方按钮下载 APK 到手机</p></li>
+              <li><span>2</span><p>下载完成后点击安装包并确认安装</p></li>
+              <li><span>3</span><p>打开 App，从「课程」开始第一课</p></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer__main">
+        <div class="footer__brand">
+          <a class="brand" href="#top" aria-label="回到顶部">
+            <img class="brand__icon" src="assets/icon.png" alt="" width="36" height="36">
+            <span class="brand__text">
+              <strong>吉他指板</strong>
+              <small>Guitar Fretboard</small>
+            </span>
+          </a>
+          <p>有问题或者功能建议都可以通过邮箱联系。</p>
+        </div>
+
+        <div class="footer__contact">
+          <span class="footer__label">联系我们</span>
+          <div class="contact-line">
+            <a href="mailto:971976839@qq.com">971976839@qq.com</a>
+            <button class="copy-btn" id="copy-email" type="button" data-email="971976839@qq.com">复制邮箱</button>
+          </div>
+        </div>
+
+        <div class="footer__links">
+          <span class="footer__label">相关链接</span>
+          <a href="privacy.html">用户协议与隐私政策</a>
+          <a href="#download">下载安装</a>
+          <a href="#top">回到顶部</a>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© 2026 吉他指板 · Guitar Fretboard</p>
+        <p>本应用免费使用，软件内包含第三方广告。</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/site.js" defer></script>
 </body>
 </html>
