@@ -6,10 +6,10 @@
   if (!root) return;
 
   var FALLBACK = {
-    version: '1.0.0',
-    buildNumber: 4,
-    buildTime: '2026-12-23 20:55:56',
-    apkUrl: 'apk/guitarFretboard-1.0.0-b4.apk',
+    version: '1.0.1',
+    buildNumber: 5,
+    buildTime: '2026-12-24 12:10:00',
+    apkUrl: 'apk/guitarFretboard-1.0.1-b5.apk',
     apkSize: '70.5 MB',
   };
 

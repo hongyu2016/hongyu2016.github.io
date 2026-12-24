@@ -1,11 +1,9 @@
 {
-  "version": "1.0.0",
-  "buildNumber": 4,
-  "buildTime": "2026-12-23 22:00:56",
-  "apkUrl": "https://hongyu2016.github.io/guitar-fretboard/apk/guitarFretboard-1.0.0-b4.apk",
+  "version": "1.0.1",
+  "buildNumber": 5,
+  "buildTime": "2026-12-24 12:10:00",
+  "apkUrl": "https://hongyu2016.github.io/guitar-fretboard/apk/guitarFretboard-1.0.1-b5.apk",
   "apkSize": "70.5 MB",
-  "forceUpdate": true,
-  "releaseNotes": [
-    "隐私文案修改"
-  ]
+  "forceUpdate": false,
+  "releaseNotes": ["鸿蒙卓易通无法播放音频问题"]
 }
