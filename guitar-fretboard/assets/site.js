@@ -6,11 +6,11 @@
   if (!root) return;
 
   var FALLBACK = {
-    version: '1.0.1',
-    buildNumber: 5,
-    buildTime: '2026-12-24 12:10:00',
-    apkUrl: 'apk/guitarFretboard-1.2.0-b6.apk',
-    apkSize: '70.5 MB',
+    version: '1.2.1',
+    buildNumber: 7,
+    buildTime: '2026-12-24 14:31:00',
+    apkUrl: 'https://gh-proxy.com/https://github.com/hongyu2016/hongyu2016.github.io/releases/download/apk-v1.2.1-b7/guitarFretboard-1.2.1-b7.apk',
+    apkSize: '73.5 MB',
   };
 
   /* ---------- 版本信息 ---------- */
