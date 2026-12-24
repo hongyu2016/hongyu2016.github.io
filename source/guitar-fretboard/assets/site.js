@@ -9,7 +9,7 @@
     version: '1.0.1',
     buildNumber: 5,
     buildTime: '2026-12-24 12:10:00',
-    apkUrl: 'apk/guitarFretboard-1.0.1-b5.apk',
+    apkUrl: 'apk/guitarFretboard-1.2.0-b6.apk',
     apkSize: '70.5 MB',
   };
 
