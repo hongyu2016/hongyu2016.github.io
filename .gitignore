@@ -5,3 +5,5 @@ node_modules/
 public/
 .deploy*/
 .idea
+# 安装包只放 GitHub Releases，不进 git
+*.apk

@@ -1,0 +1,51 @@
+name: 同步 APK Release 到站点版本信息
+
+# 本地先把 APK 传到 GitHub Release（tools/publish-apk.mjs，或手动上传资产后发布），
+# 这里在 Release 发布后自动改 version.json / site.js 并提交到 hexo 分支。
+# 不在这里构建 APK：App 源码在 Gitee，且签名文件不入库。
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  sync-version:
+    if: startsWith(github.event.release.tag_name, 'apk-v')
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出 hexo 分支
+        uses: actions/checkout@v4
+        with:
+          ref: hexo
+          fetch-depth: 1
+
+      - name: 设置 Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 更新 version.json 与 site.js
+        env:
+          TAG_NAME: ${{ github.event.release.tag_name }}
+          RELEASE_BODY: ${{ github.event.release.body }}
+          ASSET_URL: ${{ github.event.release.assets[0].browser_download_url }}
+          ASSET_SIZE: ${{ github.event.release.assets[0].size }}
+          RELEASE_CREATED_AT: ${{ github.event.release.created_at }}
+        run: node .github/scripts/sync-release-version.mjs
+
+      - name: 提交变更
+        env:
+          TAG_NAME: ${{ github.event.release.tag_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add source/guitar-fretboard/version.json source/guitar-fretboard/assets/site.js
+          if git diff --cached --quiet; then
+            echo "版本信息无变化，跳过提交"
+            exit 0
+          fi
+          git commit -m "chore(apk): 同步版本信息 ${TAG_NAME}"
+          git push origin HEAD:hexo

@@ -9,7 +9,7 @@
     version: '1.0.1',
     buildNumber: 5,
     buildTime: '2026-12-24 12:10:00',
-    apkUrl: 'apk/guitarFretboard-1.2.0-b6.apk',
+    apkUrl: 'https://github.com/hongyu2016/hongyu2016.github.io/releases/download/apk-v1.2.0-b6/guitarFretboard-1.2.0-b6.apk',
     apkSize: '70.5 MB',
   };
 
