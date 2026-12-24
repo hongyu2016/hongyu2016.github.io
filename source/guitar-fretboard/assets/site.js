@@ -7,10 +7,10 @@
 
   var FALLBACK = {
     version: '1.0.0',
-    buildNumber: 3,
+    buildNumber: 4,
     buildTime: '2026-12-23 20:55:56',
-    apkUrl: 'apk/guitarFretboard-1.0.0-b3.apk',
-    apkSize: '68.7 MB',
+    apkUrl: 'apk/guitarFretboard-1.0.0-b4.apk',
+    apkSize: '70.5 MB',
   };
 
   /* ---------- 版本信息 ---------- */
