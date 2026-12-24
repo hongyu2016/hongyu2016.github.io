@@ -1,9 +1,12 @@
 {
-  "version": "1.0.1",
-  "buildNumber": 5,
-  "buildTime": "2026-12-24 12:10:00",
-  "apkUrl": "https://hongyu2016.github.io/guitar-fretboard/apk/guitarFretboard-1.0.1-b5.apk",
-  "apkSize": "70.5 MB",
-  "forceUpdate": false,
-  "releaseNotes": ["鸿蒙卓易通无法播放音频问题"]
+  "version": "1.2.0",
+  "buildNumber": 6,
+  "buildTime": "2026-12-24 14:31:00",
+  "apkUrl": "https://hongyu2016.github.io/guitar-fretboard/apk/guitarFretboard-1.2.0-b6.apk",
+  "apkSize": "73.5 MB",
+  "forceUpdate": true,
+  "releaseNotes": [
+    "卓易通播放无声音兼容问题",
+    "新增支持曲谱多轨显示，并支持播放多乐器声音（gp谱，其他谱仍是自定义声音解析）"
+  ]
 }
