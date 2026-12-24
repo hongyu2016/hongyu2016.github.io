@@ -5,5 +5,7 @@
   "apkUrl": "https://gh-proxy.com/https://github.com/hongyu2016/hongyu2016.github.io/releases/download/apk-v1.2.1-b7/guitarFretboard-1.2.1-b7.apk",
   "apkSize": "73.5 MB",
   "forceUpdate": false,
-  "releaseNotes": ["修复了在暗黑模式下，应用界面显示异常的问题"]
+  "releaseNotes": [
+    "修复了在暗黑模式下，应用界面显示异常的问题"
+  ]
 }
