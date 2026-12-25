@@ -11,7 +11,7 @@ const siteJsPath = path.join(siteDir, 'assets', 'site.js');
 
 const tag = String(process.env.TAG_NAME || '').trim();
 const body = String(process.env.RELEASE_BODY || '');
-const assetUrl = String(process.env.ASSET_URL || '').trim();
+const rawAssetUrl = String(process.env.ASSET_URL || '').trim();
 const assetSize = Number(process.env.ASSET_SIZE || 0);
 const createdAt = String(process.env.RELEASE_CREATED_AT || '').trim();
 
@@ -19,10 +19,14 @@ if (!/^apk-v/.test(tag)) {
   console.error(`[sync] 跳过：tag 不是 apk-v*（${tag}）`);
   process.exit(1);
 }
-if (!assetUrl) {
+if (!rawAssetUrl) {
   console.error('[sync] 失败：Release 里没有 APK 资产（请确认先上传资产再发布，而不是先发布后上传）');
   process.exit(1);
 }
+
+// GitHub 直连地址国内下载慢，统一加 gh-proxy 代理前缀
+const PROXY_PREFIX = 'https://gh-proxy.com/';
+const assetUrl = `${PROXY_PREFIX}${rawAssetUrl}`;
 
 /* ---------- 解析元数据 ---------- */
 
