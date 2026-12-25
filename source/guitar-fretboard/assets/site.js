@@ -8,8 +8,8 @@
   var FALLBACK = {
     version: '1.2.1',
     buildNumber: 7,
-    buildTime: '2026-12-24 14:31:00',
-    apkUrl: 'https://github.com/hongyu2016/hongyu2016.github.io/releases/download/apk-v1.2.1-b7/guitarFretboard-1.2.1-b7.apk',
+    buildTime: '2026-12-25 11:59:59',
+    apkUrl: 'https://gh-proxy.com/https://github.com/hongyu2016/hongyu2016.github.io/releases/download/apk-v1.2.1-b7/guitarFretboard-1.2.1-b7.apk',
     apkSize: '44.3 MB',
   };
 
