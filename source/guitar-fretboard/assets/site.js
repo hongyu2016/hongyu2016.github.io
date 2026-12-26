@@ -9,7 +9,7 @@
     version: '1.2.1',
     buildNumber: 8,
     buildTime: '2026-12-26 14:42:49',
-    apkUrl: 'https://gh-proxy.com/https://github.com/hongyu2016/hongyu2016.github.io/releases/download/apk-v1.2.1-b8/guitarFretboard-1.2.1-b8.apk',
+    apkUrl: 'https://gh.monlor.com/https://github.com/hongyu2016/hongyu2016.github.io/releases/download/apk-v1.2.1-b8/guitarFretboard-1.2.1-b8.apk',
     apkSize: '44.3 MB',
   };
 
