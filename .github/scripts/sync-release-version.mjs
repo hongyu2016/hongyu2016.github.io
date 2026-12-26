@@ -25,7 +25,7 @@ if (!rawAssetUrl) {
 }
 
 // GitHub 直连地址国内下载慢，统一加 gh-proxy 代理前缀
-const PROXY_PREFIX = 'https://gh-proxy.com/';
+const PROXY_PREFIX = 'https://gh.monlor.com/';
 const assetUrl = `${PROXY_PREFIX}${rawAssetUrl}`;
 
 /* ---------- 解析元数据 ---------- */
